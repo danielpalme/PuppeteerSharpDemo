@@ -9,8 +9,9 @@ namespace PuppeteerSharpDemo.Controllers
     public class PdfController : ControllerBase
     {
         private static readonly string[] ChromePaths = [
+            "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
             "/usr/bin/google-chrome",
-            "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"];
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"];
 
         [HttpGet]
         public async Task<IActionResult> Get()
@@ -34,8 +35,8 @@ namespace PuppeteerSharpDemo.Controllers
                 Headless = true,
                 ExecutablePath = GetChromePath(),
                 Args = [
-                    //"--no-sandbox", // Required when running Chromium as a non-root user inside Docker
-                    //"--disable-setuid-sandbox", // Disables the setuid-specific sandbox mechanism
+                    "--no-sandbox", // Required when running Chromium as a non-root user inside Docker
+                    "--disable-setuid-sandbox", // Disables the setuid-specific sandbox mechanism
                     "--disable-dev-shm-usage", // Docker limits /dev/shm to 64 MB by default; this tells Chrome to use /tmp instead, preventing crashes
                     "--disable-gpu"
                 ]
